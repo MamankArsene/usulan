@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Usulan Claude Pro – LEMTEK UI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#141413;--mut:#6b6a64;--line:#e6e4da;--acc:#2f6fed;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;padding:16px 28px;font-size:13px;color:var(--mut)}
+main{flex:1;min-height:0;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:6px 28px 24px}
+.in{max-width:1000px;margin:0 auto}
+h2{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.01em;font-size:clamp(28px,4vw,42px);line-height:1.12;text-align:center}
+.eyebrow{text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px}
+.lead{text-align:center;color:var(--mut);margin:12px auto 26px;max-width:560px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
+.card.pick{border:1.5px solid var(--ink)}
+.card.dim{background:transparent}
+.badge{position:absolute;top:22px;right:22px;font-size:12px;background:#eaf0fe;color:var(--acc);padding:3px 10px;border-radius:99px;font-weight:500}
+.badge.g{background:#efede4;color:var(--mut)}
+.name{font-family:Newsreader,Georgia,serif;font-size:28px;font-weight:500;margin-top:14px}
+.tag{color:var(--mut);font-size:14px}
+.price{font-family:Newsreader,Georgia,serif;font-size:46px;line-height:1;margin-top:18px}
+.price small{font:13px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+ul.l{list-style:none;padding:0;display:grid;gap:11px}
+ul.l li{display:flex;gap:10px;align-items:flex-start}
+ul.l span{display:block;color:var(--mut);font-size:13.5px}
+svg.i{width:18px;height:18px;flex:none;margin-top:3px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;margin-bottom:16px}
+.use h4{font-size:15px;font-weight:600;margin:10px 0 4px}
+.use p{font-size:14px;color:var(--mut)}
+.use .n{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--mut)}
+.strip{margin-top:20px}
+.cols{display:flex;gap:28px;flex-wrap:wrap}
+.cols div{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chips span{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;color:var(--mut)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{font-weight:500;color:var(--mut);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td:nth-child(2){color:var(--mut)}
+tr.hl td{background:#f3f6fe;font-weight:600}
+tr.hl td:first-child{border-radius:12px 0 0 12px}tr.hl td:last-child{border-radius:0 12px 12px 0}
+tr.hl td:nth-child(2){color:var(--ink);font-weight:400}
+.big{display:flex;gap:36px;flex-wrap:wrap;margin-top:22px}
+.big b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:38px}
+.big span{color:var(--mut);font-size:14px;display:block}
+.fn{font-size:12.5px;color:var(--mut);margin-top:18px;line-height:1.6}
+.made{text-align:center;font-size:13px;color:var(--mut);margin-top:22px}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 0 16px}
+.btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:99px;background:#d2d0c5;border:0;padding:0;cursor:pointer;transition:all .25s}
+.dot.on{background:var(--ink);width:22px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.slide{padding:6px 16px 20px}header{padding:14px 16px}.price{font-size:40px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="mn" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="lg" viewBox="0 0 48 48"><circle cx="24" cy="12" r="6" fill="none"/><circle cx="24" cy="12" r="2"/><path d="M24 18v26M24 30l-9-6M24 30l9-6"/><circle cx="14" cy="24" r="2.5"/><circle cx="34" cy="24" r="2.5"/></symbol>
+</defs></svg>
+
+<header><span>LEMTEK UI · Perencanaan &amp; Perancangan</span><span id="ct">1 / 4</span></header>
+
+<main><div class="track" id="tr">
+
+<!-- 1 USULAN -->
+<section class="slide"><div class="in">
+<p class="eyebrow">Usulan · Desember 2026</p>
+<h2>Claude Pro, 1 tahun<br>untuk dicoba bersama tim</h2>
+<p class="lead">Coba dulu bersama. Naik ke paket Team hanya bila terbukti bermanfaat.</p>
+<div class="grid2">
+ <div class="card pick">
+  <span class="badge">Diajukan</span>
+  <svg class="i" style="width:44px;height:44px;margin:0" viewBox="0 0 48 48"><use href="#lg"/></svg>
+  <div class="name">Pro</div><div class="tag">Satu akun uji coba untuk divisi</div>
+  <div class="price">US$200<small>/ tahun</small></div>
+  <div class="note">±Rp4,09 jt termasuk PPN · setara Rp341 rb/bulan</div>
+  <hr>
+  <ul class="l">
+   <li><svg class="i"><use href="#ck"/></svg>Pemakaian jauh lebih besar dari Free</li>
+   <li><svg class="i"><use href="#ck"/></svg>Project untuk menyimpan konteks tiap proyek</li>
+   <li><svg class="i"><use href="#ck"/></svg>Riset mendalam dari banyak sumber</li>
+   <li><svg class="i"><use href="#ck"/></svg>Claude Code, Cowork, dan Design</li>
+  </ul>
+ </div>
+ <div class="card dim">
+  <span class="badge g">Tahap lanjut</span>
+  <svg class="i" style="width:44px;height:44px;margin:0;color:var(--mut)" viewBox="0 0 48 48"><use href="#lg"/></svg>
+  <div class="name">Team</div><div class="tag">Akun kantor, 2–150 orang</div>
+  <div class="price" style="color:var(--mut)">US$20<small>/ kursi / bulan, tahunan</small></div>
+  <div class="note">5 kursi ±Rp24,5 jt/tahun termasuk PPN</div>
+  <hr>
+  <ul class="l" style="color:var(--mut)">
+   <li><svg class="i"><use href="#ck"/></svg>Semua di Pro, pemakaian 1,25×</li>
+   <li><svg class="i"><use href="#ck"/></svg>Workspace dan Project bersama</li>
+   <li><svg class="i"><use href="#ck"/></svg>Admin dan satu tagihan</li>
+  </ul>
+ </div>
+</div>
+</div></section>
+
+<!-- 2 AWAL -->
+<section class="slide"><div class="in">
+<p class="eyebrow">Manfaat yang realistis</p>
+<h2>Mulai sederhana,<br>makin terasa seiring terbiasa</h2>
+<p class="lead">Di awal, anggap Claude asisten yang cepat tapi perlu dicek.</p>
+<div class="grid2">
+ <div class="card"><h3>Pengguna baru</h3><ul class="l">
+  <li><svg class="i"><use href="#ck"/></svg><div>Merangkum dokumen panjang<span>RKS, kontrak, addendum</span></div></li>
+  <li><svg class="i"><use href="#ck"/></svg><div>Draf surat, notulen, laporan<span>Tinggal dirapikan</span></div></li>
+  <li><svg class="i"><use href="#ck"/></svg><div>Menjelaskan istilah dan regulasi<span>Titik awal, bukan rujukan final</span></div></li>
+  <li><svg class="i"><use href="#ck"/></svg><div>Pemeriksa kedua untuk angka<span>Membantu menemukan yang terlewat</span></div></li>
+ </ul></div>
+ <div class="card"><h3>Setelah terbiasa</h3><ul class="l">
+  <li><svg class="i"><use href="#ck"/></svg><div>Project per proyek<span>Dokumen acuan dan instruksi tersimpan</span></div></li>
+  <li><svg class="i"><use href="#ck"/></svg><div>Prompt standar tim<span>Hasil lebih seragam</span></div></li>
+  <li><svg class="i"><use href="#ck"/></svg><div>Olah data RAB dan Excel<span>Bandingkan, rekap, cek konsistensi</span></div></li>
+  <li><svg class="i"><use href="#ck"/></svg><div>Skrip kerja berulang<span>Lewat Claude Code</span></div></li>
+ </ul></div>
+</div>
+<div class="card strip"><div class="cols">
+ <div><svg class="i"><use href="#mn"/></svg><span>Bisa keliru: hasil wajib diverifikasi</span></div>
+ <div><svg class="i"><use href="#mn"/></svg><span>Ada batas pemakaian</span></div>
+ <div><svg class="i"><use href="#mn"/></svg><span>Data rahasia klien ikuti aturan kantor</span></div>
+</div></div>
+</div></section>
+
+<!-- 3 MAHIR -->
+<section class="slide"><div class="in">
+<p class="eyebrow">Jika sudah mahir</p>
+<h2>Potensi untuk divisi<br>perencanaan dan perancangan</h2>
+<p class="lead">Dari kawasan sampai gedung tinggi, proyek pemerintah, swasta, instansi, dan institusi.</p>
+<div class="grid3 use">
+ <div class="card"><div class="n">1</div><h4>Paparan ke owner</h4><p>Draf slide dan narasi paparan desain, rapi dan seragam antar proyek.</p></div>
+ <div class="card"><div class="n">2</div><h4>Template standar software</h4><p>Layer, penamaan, dan sheet untuk CAD, SketchUp, Revit, dan lainnya.</p></div>
+ <div class="card"><div class="n">3</div><h4>Dokumen perencanaan</h4><p>KAK, program ruang, narasi konsep, laporan antara dan akhir.</p></div>
+ <div class="card"><div class="n">4</div><h4>Cek regulasi</h4><p>KDB, KLB, standar teknis, dan kelengkapan dokumen sebelum diajukan.</p></div>
+ <div class="card"><div class="n">5</div><h4>Gambar, RAB, spesifikasi</h4><p>Cek silang agar ketiganya konsisten.</p></div>
+ <div class="card"><div class="n">6</div><h4>Otomasi</h4><p>Skrip AutoLISP, Ruby SketchUp, Dynamo atau pyRevit untuk kerja berulang.</p></div>
+</div>
+<p class="fn" style="text-align:center">Semua keluaran dicek tim. Skrip diuji dulu sebelum dipakai di proyek.</p>
+</div></section>
+
+<!-- 4 BIAYA -->
+<section class="slide"><div class="in">
+<p class="eyebrow">Biaya</p>
+<h2>Satu akun, satu tahun,<br>dinikmati satu tim</h2>
+<p class="lead">Bayar kecil dulu. Naik ke Team hanya bila terbukti.</p>
+<div class="card"><div class="tw"><table>
+<tr><th>Paket</th><th>Isi</th><th>US$ / tahun</th><th>Total termasuk PPN</th></tr>
+<tr class="hl"><td>Pro (diajukan)</td><td>1 akun, tahunan</td><td>200</td><td>Rp4.088.574</td></tr>
+<tr><td>Team (tahap lanjut)</td><td>5 kursi, tahunan</td><td>1.200</td><td>Rp24.531.444</td></tr>
+</table></div>
+<div class="big">
+ <div><b>Rp341 rb</b><span>per bulan</span></div>
+ <div><b>Rp818 rb</b><span>per orang per tahun bila dimanfaatkan 5 orang</span></div>
+</div></div>
+<p class="fn">Kurs JISDOR BI 4 Des 2026 Rp18.417/US$ dan PPN 11%. Harga resmi claude.com. Nilai rupiah mengikuti kurs saat penagihan; biaya valas bank tidak termasuk.</p>
+<p class="made">Slide ini dibuat dengan Claude dalam hitungan menit.</p>
+</div></section>
+
+</div></main>
+
+<div class="nav">
+ <button class="btn" id="pv" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="dots" id="dt"></div>
+ <button class="btn" id="nx" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+const names=['usulan','manfaat','mahir','biaya'];
+const tr=document.getElementById('tr'),sl=[...tr.children],pv=document.getElementById('pv'),nx=document.getElementById('nx'),dt=document.getElementById('dt'),ct=document.getElementById('ct');
+let i=0;
+names.forEach((n,k)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>go(k);dt.appendChild(b)});
+function go(n){
+  i=Math.max(0,Math.min(names.length-1,n));
+  tr.style.transform='translateX('+(-i*100)+'%)';
+  sl.forEach((s,k)=>{s.inert=k!==i});
+  [...dt.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  pv.disabled=i===0;nx.disabled=i===names.length-1;
+  ct.textContent=(i+1)+' / '+names.length;
+  sl[i].scrollTop=0;
+  try{history.replaceState(null,'','#'+names[i])}catch(e){}
+}
+pv.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+let x0=null;
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(i+(d<0?1:-1));x0=null});
+addEventListener('hashchange',()=>{const k=names.indexOf(location.hash.slice(1));if(k>=0&&k!==i)go(k)});
+go(Math.max(0,names.indexOf(location.hash.slice(1))));
+</script>
+</body>
+</html>
